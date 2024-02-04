@@ -70,3 +70,14 @@ From now on the script will start automatically after a reboot.  If you want to 
 sudo systemctl stop rpisc.service 
 sudo systemctl start rpisc.service 
 ```
+
+# Cron Job
+Because the remote is acting as a keyboard, even on a headless host with nobody logged in, the keyboard presses are still interacting with the login prompt.  I have no idea how long before that will be an issue, so I'm rebooting the host every day to keep the number of key presses at the login prompt to a minimum.  You can create a root level crontab (needed to run the `reboot` command) by using:
+```
+sudo crontab -e
+```
+
+In the crontab, put this to reboot every day at 3am:
+```
+00 03 * * * /usr/sbin/reboot > /dev/null 2>&1
+```
