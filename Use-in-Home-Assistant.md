@@ -1,0 +1,1 @@
+this is the info on how to set it up in HA.
