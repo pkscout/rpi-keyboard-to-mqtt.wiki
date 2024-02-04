@@ -1,3 +1,6 @@
+# Setting Up MQTT
+A tutorial on setting up MQTT and the Home Assistant MQTT integration are a bit beyond the scope of this document.  If you don't already have this running, you can [get more information on MQTT in Home Assistant](https://www.home-assistant.io/integrations/mqtt).
+
 # Finding The Scan Codes
 The easiest way to find the scan codes for your remote is to start the script in debug mode and then run tail on the log file.  Every press is recorded in the log when running in debug.
 
