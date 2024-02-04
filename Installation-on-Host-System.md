@@ -71,6 +71,11 @@ sudo systemctl stop rpiktom.service
 sudo systemctl start rpiktom.service 
 ```
 
+If you install an updated version or change the settings, you need to bounce the service:
+```
+sudo systemctl restart rpiktom.service 
+```
+
 # Cron Job
 Because the remote is acting as a keyboard, even on a headless host with nobody logged in, the keyboard presses are still interacting with the login prompt.  I have no idea how long before that will be an issue, so I'm rebooting the host every day to keep the number of key presses at the login prompt to a minimum.  You can create a root level crontab (needed to run the `reboot` command) by using:
 ```
