@@ -1,7 +1,7 @@
 # A Word of Warning
 The python `keyboard` module requires root access to run.  That means the Python modules you install must be done using `sudo`.  Yes, this is a security risk.  You have to make a decision about your comfort level doing this.  If you follow my recommendation to use this on a dedicated device, I think there is minimal risk.  If you really want to, you can block the device from having internet access at your router and/or set it up on a VLAN separate from other things you really care about.
 
-# Python Modules:
+# Python Modules
 For the script to work properly, you need to install a few things first.  
 ```
 sudo pip3 install paho-mqtt
@@ -13,7 +13,6 @@ It is recommended you install this in `/home/pi`.  The service file you'll insta
 
 ## Configuration:
 Since you probably aren't running your MQTT broker on this device, you will need to provide the IP address of your MQTT broker (and credentials if you use authentication for the broker).You should create a new file called `settings.py` in the `data` folder.  The `data` folder is created at first run, or you can create in manually.  There are a number of options available in the settings:
-
 
 * `which_notifier = <str>` (default `mqtt`)  
 Which notifier to use.  The default is `mqtt` and that is currently the only option.  This is really only here in case I ever want to add other notification systems.
