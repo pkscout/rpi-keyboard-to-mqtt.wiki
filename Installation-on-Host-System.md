@@ -55,7 +55,7 @@ For debugging you can get a more verbose log by setting this to True.
 
 ## Usage 
 To run from the terminal (for testing): `python3 /home/pi/rpi-keyboard-to-mqtt/execute.py`  
-To exit: CNTL-C
+To exit: `CNTL-C`
 
 Running from the terminal is useful during initial testing, but once you know it's working the way you want, you should set it to autostart.  To do that you need to copy the systemctl script to the systemd directory, change the permissions, and configure systemd.
 ```
@@ -67,8 +67,8 @@ sudo systemctl enable rpiktom.service
 
 From now on the script will start automatically after a reboot.  If you want to manually stop or start the service you can do that as well. From a terminal window:
 ```
-sudo systemctl stop rpisc.service 
-sudo systemctl start rpisc.service 
+sudo systemctl stop rpiktom.service 
+sudo systemctl start rpiktom.service 
 ```
 
 # Cron Job
