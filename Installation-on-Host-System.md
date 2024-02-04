@@ -11,7 +11,7 @@ sudo pip3 install keyboard
 # The Script
 It is recommended you install this in `/home/pi`.  The service file you'll install later assumes this, so if you install it somewhere else, you'll need to edit the `rpikeytom.service.txt` file.
 
-## Configuration:
+## Configuration
 Since you probably aren't running your MQTT broker on this device, you will need to provide the IP address of your MQTT broker (and credentials if you use authentication for the broker).You should create a new file called `settings.py` in the `data` folder.  The `data` folder is created at first run, or you can create in manually.  There are a number of options available in the settings:
 
 * `which_notifier = <str>` (default `mqtt`)  
@@ -53,7 +53,7 @@ The number of days of logs to keep.
 * `debug = <boolean>` (default `False`)  
 For debugging you can get a more verbose log by setting this to True.
 
-## Script Usage: 
+## Usage 
 To run from the terminal (for testing): `python3 /home/pi/rpi-keyboard-to-mqtt/execute.py`  
 To exit: CNTL-C
 
