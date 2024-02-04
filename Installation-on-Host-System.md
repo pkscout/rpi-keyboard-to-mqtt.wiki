@@ -32,6 +32,9 @@ The password needed if authentication is required for your MQTT broker.
 * `mqtt_clientid = <str>` (default `None`)  
 The client ID provided to the MQTT broker. By default the script uses the hostname of the device.  If you want to override that, you can do so with this setting.
 
+* `mqtt_path = <str>` (default `: `homeassistant/remotes/`)  
+The root path for the MQTT topic.  This plus the client ID above are used to create a unique topic for each remote (in case you decide to run multiple remotes in multiple rooms).
+
 * `mqtt_retain = <boolean>` (default `False`)  
 Tells the MQTT broker whether to retain the messages to send to clients when they first connect.  I wouldn't recommend changing this, otherwise at boot HA might grab the last remote key press and do something with it.
 
