@@ -32,7 +32,7 @@ The password needed if authentication is required for your MQTT broker.
 * `mqtt_clientid = <str>` (default `None`)  
 The client ID provided to the MQTT broker. By default the script uses the hostname of the device.  If you want to override that, you can do so with this setting.
 
-* `mqtt_path = <str>` (default `: `homeassistant/sensor/`)  
+* `mqtt_path = <str>` (default `homeassistant/sensor/`)  
 The root path for the MQTT topic.  This plus the client ID above are used to create a unique topic for each remote (in case you decide to run multiple remotes in multiple rooms).  The full path to the topic is then `homeassistant/sensor/<mqtt_clientid>/state`.
 
 * `mqtt_retain = <boolean>` (default `True`)  
