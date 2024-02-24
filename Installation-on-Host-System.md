@@ -75,7 +75,7 @@ There are some additional diagnostic sensors included.  Those update at the inte
 The number of days of logs to keep.
 
 * `debug = <boolean>` (default `False`)  
-For debugging you can get a more verbose log by setting this to True.
+For debugging you can get a more verbose log by setting this to True.  Note that even in debug mode, the auxiliary sensors (so anything that isn't the key press sensor) don't get logged after the initial startup.  Because they update every two seconds, it would make for a huge and unreadable log.  Having them log once at startup at least lets you see what's being sent to the MQTT broker.
 
 ## Usage 
 To run from the terminal (for testing): `python3 /home/pi/rpi-keyboard-to-mqtt/execute.py`  
