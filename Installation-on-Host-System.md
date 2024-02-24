@@ -44,8 +44,32 @@ By default the script uses quality of service level 0 to talk to the broker.  Yo
 * `mqtt_version = <str>` (default `v5`)  
 By default the script uses MQTT protocol version 5 to talk to the broker.  If you want to use an older version, you can use `v311` or `v31`.
 
+* `mqtt_discover = <boolean>` (default `True`)  
+This tells the script whether or not to send the device and entity configs to Home Assistant.  If you set this to `False`, Home Assistant will not automatically create entities.  This would allow you to use it with something other than Home Assistant without a bunch of cruft in your MQTT broker.
+
+* `device_name = <str>` (default `None`)  
+The name of the device.  By default the script uses the hostname of the device.  If you want to override that, you can do so with this setting (same as `mqtt_clientid`).
+
+* `device_identifier = <str>` (default `None`)  
+The "serial number" of the device.  By default the script uses the MAC address of the device.  If you want to override that, you can do so with this setting
+
+* `device_version = <str>`  
+The version number of the device. This is bumped automatically anytime the script is updated. I have no idea why you would want to override this, but you can.
+
+* `device_manufacturer = <str>` (default `pkscout`)  
+The manufacturer of the device. This is my github handle by default, but if you don't want to see my handle on the device, you can change this.
+
+* `device_model = <str>` (default `USB-RR-1000`)  
+The model of the device.
+
+* `device_config_url = <str>` (default `https://github.com/pkscout/rpi-keyboard-to-mqtt/wiki`)  
+The configuration URL for the device. This gives you a link in the device to this wiki in case you need to reference it.  If you don't want to link in your Home Assistant device, just set this to an empty string.
+
 * `holdmin = <int>` (default `300`)  
 The script supports differentiating between a short and a long press.  This is the number of milliseconds you have to hold down the remote key in order for it to be considered a long press.  Please note that the script sends key presses when a KEY UP event is detected, so for a short or long press you won't see anything until you release it.  If you don't want to do long presses, just set this to a really high number.
+
+* `sensor_update_interval = <int>` (default `2`)  
+There are some additional diagnostic sensors included.  Those update at the interval set here.  This **DOES NOT** affect the updates from the remote.  Those are instantaneous.
 
 * `logbackups = <int>` (default `1`)  
 The number of days of logs to keep.
