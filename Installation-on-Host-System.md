@@ -7,6 +7,10 @@ For the script to work properly, you need to install a few things first.
 sudo pip3 install paho-mqtt
 sudo pip3 install keyboard
 ```
+There is one *optional* module if you want a couple of diagnostic sensors that report memory and CPU usage.
+```
+sudo pip3 install psutils
+```
 
 # The Script
 It is recommended you install this in `/home/pi`.  The service file you'll install later assumes this, so if you install it somewhere else, you'll need to edit the `rpikeytom.service.txt` file.
