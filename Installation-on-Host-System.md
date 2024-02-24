@@ -32,11 +32,11 @@ The password needed if authentication is required for your MQTT broker.
 * `mqtt_clientid = <str>` (default `None`)  
 The client ID provided to the MQTT broker. By default the script uses the hostname of the device.  If you want to override that, you can do so with this setting.
 
-* `mqtt_path = <str>` (default `: `homeassistant/remotes/`)  
-The root path for the MQTT topic.  This plus the client ID above are used to create a unique topic for each remote (in case you decide to run multiple remotes in multiple rooms).
+* `mqtt_path = <str>` (default `: `homeassistant/sensor/`)  
+The root path for the MQTT topic.  This plus the client ID above are used to create a unique topic for each remote (in case you decide to run multiple remotes in multiple rooms).  The full path to the topic is then `homeassistant/sensor/<mqtt_clientid>/state`.
 
-* `mqtt_retain = <boolean>` (default `False`)  
-Tells the MQTT broker whether to retain the messages to send to clients when they first connect.  I wouldn't recommend changing this, otherwise at boot HA might grab the last remote key press and do something with it.
+* `mqtt_retain = <boolean>` (default `True`)  
+Tells the MQTT broker whether to retain the messages to send to clients when they first connect.  This is set to true so that if you restart HA or your MQTT broker, you won't lose the sensors in HA.
 
 * `mqtt_qos = <int>` (default `0`)  
 By default the script uses quality of service level 0 to talk to the broker.  You can change that here to `1` or `2`.
