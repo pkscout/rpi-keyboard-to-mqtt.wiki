@@ -82,7 +82,7 @@ There are some additional diagnostic sensors included.  Those update at the inte
 The number of days of logs to keep.
 
 * `debug = <boolean>` (default `False`)  
-For debugging you can get a more verbose log by setting this to True.  Note that even in debug mode, what is being sent to the MQTT broker doesn't get logged after the initial startup.  Because they update every two seconds, it would make for a huge and unreadable log.  Having them log once at startup at least lets you see what's being sent to the MQTT broker.  Each keypress is logged though, so you can use it to compare what is being pressed to what is getting to Home Assistant (if you need to anyway).
+For debugging you can get a more verbose log by setting this to True.  This log will get large quickly because some of the diagnostic sensors update every two seconds.  I'd recommend you only enable debugging for troubleshooting activities.
 
 ## Usage 
 To run from the terminal (for testing): `python3 /home/pi/rpi-keyboard-to-mqtt/execute.py`  
