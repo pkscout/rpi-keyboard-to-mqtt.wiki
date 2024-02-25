@@ -40,6 +40,16 @@ action:
             data: {}
       - conditions:
           - condition: template
+            value_template: "{{ trigger.to_state.state == '1-L' }}"
+        sequence:
+          - service: script.uc_change_activity_to_tv
+            metadata: {}
+            data: {}
+          - service: script.uc_general_power
+            metadata: {}
+            data: {}
+      - conditions:
+          - condition: template
             value_template: "{{ trigger.to_state.state == '103' }}"
         sequence:
           - service: script.uc_general_up
@@ -47,16 +57,16 @@ action:
             data: {}
       - conditions:
           - condition: template
-            value_template: "{{ trigger.to_state.state == '108' }}"
+            value_template: "{{ trigger.to_state.state == '103-L' }}"
         sequence:
-          - service: script.uc_general_down
+          - service: script.uc_general_channel_up
             metadata: {}
             data: {}
       - conditions:
           - condition: template
-            value_template: "{{ trigger.to_state.state == '103-L' }}"
+            value_template: "{{ trigger.to_state.state == '108' }}"
         sequence:
-          - service: script.uc_general_channel_up
+          - service: script.uc_general_down
             metadata: {}
             data: {}
       - conditions:
@@ -103,16 +113,16 @@ action:
             data: {}
       - conditions:
           - condition: template
-            value_template: "{{ trigger.to_state.state == '12' }}"
+            value_template: "{{ trigger.to_state.state == '13-L' }}"
         sequence:
-          - service: script.uc_bravia_volume_down
+          - service: script.uc_bravia_volume_mute
             metadata: {}
             data: {}
       - conditions:
           - condition: template
-            value_template: "{{ trigger.to_state.state == '13-L' }}"
+            value_template: "{{ trigger.to_state.state == '12' }}"
         sequence:
-          - service: script.uc_bravia_volume_mute
+          - service: script.uc_bravia_volume_down
             metadata: {}
             data: {}
       - conditions:
@@ -144,13 +154,6 @@ action:
             data: {}
       - conditions:
           - condition: template
-            value_template: "{{ trigger.to_state.state == '23' }}"
-        sequence:
-          - service: script.uc_general_info
-            metadata: {}
-            data: {}
-      - conditions:
-          - condition: template
             value_template: "{{ trigger.to_state.state == '46-L' }}"
         sequence:
           - service: script.uc_change_activity
@@ -158,9 +161,9 @@ action:
             data: {}
       - conditions:
           - condition: template
-            value_template: "{{ trigger.to_state.state == '1-L' }}"
+            value_template: "{{ trigger.to_state.state == '23' }}"
         sequence:
-          - service: script.uc_change_activity_to_tv
+          - service: script.uc_general_info
             metadata: {}
             data: {}
 mode: queued
