@@ -36,7 +36,7 @@ The password needed if authentication is required for your MQTT broker.
 * `mqtt_clientid = <str>` (default `None`)  
 The client ID provided to the MQTT broker. By default the script uses the hostname of the device.  If you want to override that, you can do so with this setting.
 
-* `mqtt_path = <str>` (default `homeassistant/sensor/`)  
+* `mqtt_path = <str>` (default `homeassistant`)  
 The root path for the MQTT topic.  This plus the client ID above are used to create a unique topic for each remote (in case you decide to run multiple remotes in multiple rooms).  The full path to the topic is then `homeassistant/sensor/<mqtt_clientid>/state`.
 
 * `mqtt_retain = <boolean>` (default `True`)  
@@ -68,6 +68,9 @@ The model of the device.
 
 * `device_config_url = <str>` (default `https://github.com/pkscout/rpi-keyboard-to-mqtt/wiki`)  
 The configuration URL for the device. This gives you a link in the device to this wiki in case you need to reference it.  If you don't want to link in your Home Assistant device, just set this to an empty string.
+
+* `availability_path = <str>` (default `availability`)  
+The path for the availability topics.  This plus the device name above are used to create a unique topic for each remote's availability (in case you decide to run multiple remotes in multiple rooms).  The full path to the topic is then `homeassistant/<availability_path>/<device_name>/state`.
 
 * `holdmin = <int>` (default `300`)  
 The script supports differentiating between a short and a long press.  This is the number of milliseconds you have to hold down the remote key in order for it to be considered a long press.  Please note that the script sends key presses when a KEY UP event is detected, so for a short or long press you won't see anything until you release it.  If you don't want to do long presses, just set this to a really high number.
