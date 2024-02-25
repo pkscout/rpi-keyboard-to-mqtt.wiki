@@ -55,7 +55,7 @@ This tells the script whether or not to send the device and entity configs to Ho
 The name of the device.  By default the script uses the hostname of the device.  If you want to override that, you can do so with this setting (same as `mqtt_clientid`).
 
 * `device_identifier = <str>` (default `None`)  
-The "serial number" of the device.  By default the script uses the MAC address of the device.  If you want to override that, you can do so with this setting
+The "serial number" of the device.  By default the script uses the MAC address of the device.  If you want to override that, you can do so with this setting.  Note that if you pick your own, it must be unique across all devices in Home Assistant.
 
 * `device_version = <str>`  
 The version number of the device. This is bumped automatically anytime the script is updated. I have no idea why you would want to override this, but you can.
