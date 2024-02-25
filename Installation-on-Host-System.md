@@ -73,7 +73,7 @@ The configuration URL for the device. This gives you a link in the device to thi
 The path for the availability topics.  This plus the device name above are used to create a unique topic for each remote's availability (in case you decide to run multiple remotes in multiple rooms).  The full path to the topic is then `homeassistant/<availability_path>/<device_name>`.
 
 * `holdmin = <int>` (default `300`)  
-The script supports differentiating between a short and a long press.  This is the number of milliseconds you have to hold down the remote key in order for it to be considered a long press.  Please note that the script sends key presses when a KEY UP event is detected, so for a short or long press you won't see anything until you release it.  If you don't want to do long presses, just set this to a really high number.
+The script supports differentiating between a short and a long press.  Short presses have just the key code (i.e. `46`) while long presses have the key code with `-L` appended (i.e. `46-L`).  This setting is the number of milliseconds you have to hold down the remote key in order for it to be considered a long press.  Please note that the script sends key presses when a KEY UP event is detected, so for a short or long press you won't see anything until you release it.  If you don't want to do long presses, just set this to a really high number.
 
 * `sensor_update_interval = <int>` (default `2`)  
 There are some additional diagnostic sensors included.  Those update at the interval set here.  This **DOES NOT** affect the updates from the remote.  Those are instantaneous.
